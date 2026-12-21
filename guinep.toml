@@ -1,0 +1,78 @@
+title = "Tiny Shop tests"
+default_environment = "dev"
+
+# The project's own setup. guinep runs it the first time it fetches this repo,
+# and again only when these files change.
+[setup]
+commands = [
+  "python3 -m pip install -r requirements.txt",
+  "npm ci",
+  "npx playwright install chromium",
+]
+when_changed = ["requirements.txt", "package-lock.json"]
+
+[environments.dev]
+variables = { base_url = "http://localhost:8000" }
+
+[environments.staging]
+variables = { base_url = "https://staging.tinyshop.example" }
+
+# Named "prod", so checks never offer it unless the team allows production.
+[environments.prod]
+variables = { base_url = "https://tinyshop.example" }
+
+[[fields]]
+name = "owner"
+label = "Owning team"
+
+# The handful of entries people run every day.
+
+[[tests]]
+name = "Smoke: API"
+command = "pytest -m smoke -q --junitxml=reports/api-smoke.xml"
+env = { BASE_URL = "{base_url}" }
+description = "Fast API checks. Run before every deploy."
+tags = ["smoke", "api"]
+fields = { owner = "Payments" }
+
+[[tests]]
+name = "Smoke: checkout journey"
+command = "behave -t @smoke -D base_url={base_url} --junit --junit-directory reports/behave"
+description = "Checkout and sign-in scenarios tagged @smoke."
+tags = ["smoke", "bdd"]
+fields = { owner = "Checkout" }
+
+[[tests]]
+name = "Smoke: UI"
+command = "npx playwright test --grep @smoke --project={browser}"
+description = "Basket and sign-in in a real browser."
+tags = ["smoke", "ui"]
+fields = { owner = "Web" }
+
+[variables.browser]
+choices = ["chromium", "firefox"]
+default = "chromium"
+
+# Checks (packs): one button for anyone on the team. Press v, or start with --simple.
+
+[[packs]]
+name = "Is staging healthy?"
+description = "API, checkout and UI smoke tests, under a minute."
+tests = ["Smoke: API", "Smoke: checkout journey", "Smoke: UI"]
+environments = ["dev", "staging"]
+reports = ["reports/**/*.xml"]
+
+[[packs]]
+name = "Everything tagged smoke"
+description = "Every entry with the smoke tag, new ones included."
+tags = ["smoke"]
+reports = ["reports/**/*.xml"]
+
+# Everything else is discovered, so it never goes stale.
+[discovery]
+pytest = true
+behave = true
+playwright = true
+npm = true
+just = true
+make = true

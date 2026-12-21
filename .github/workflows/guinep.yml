@@ -1,0 +1,48 @@
+# Started only by guinep's "Run in CI" button (or by hand from the Actions tab).
+# No push or pull_request triggers, so it costs nothing unless someone runs it.
+name: guinep
+run-name: "guinep: ${{ inputs.name }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: Entry name
+        required: true
+      command:
+        description: Command to run
+        required: true
+      cwd:
+        description: Working directory
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: npm ci
+      - name: Install a browser, only for UI tests
+        if: contains(inputs.command, 'playwright')
+        run: npx playwright install --with-deps chromium
+      - name: ${{ inputs.name }}
+        working-directory: ${{ inputs.cwd }}
+        env:
+          GUINEP_COMMAND: ${{ inputs.command }}
+        run: bash -c "$GUINEP_COMMAND"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 3

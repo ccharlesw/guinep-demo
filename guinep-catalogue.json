@@ -1,0 +1,726 @@
+{
+  "version": 1,
+  "commit": "",
+  "entries": [
+    {
+      "name": "Smoke: API",
+      "command": "pytest -m smoke -q --junitxml=reports/api-smoke.xml",
+      "description": "Fast API checks. Run before every deploy.",
+      "tags": [
+        "smoke",
+        "api"
+      ],
+      "cwd": ".",
+      "fields": {
+        "owner": "Payments"
+      },
+      "source": "config"
+    },
+    {
+      "name": "Smoke: checkout journey",
+      "command": "behave -t @smoke -D base_url={base_url} --junit --junit-directory reports/behave",
+      "description": "Checkout and sign-in scenarios tagged @smoke.",
+      "tags": [
+        "smoke",
+        "bdd"
+      ],
+      "cwd": ".",
+      "fields": {
+        "owner": "Checkout"
+      },
+      "source": "config"
+    },
+    {
+      "name": "Smoke: UI",
+      "command": "npx playwright test --grep @smoke --project={browser}",
+      "description": "Basket and sign-in in a real browser.",
+      "tags": [
+        "smoke",
+        "ui"
+      ],
+      "cwd": ".",
+      "fields": {
+        "owner": "Web"
+      },
+      "source": "config"
+    },
+    {
+      "name": "tests/api/test_accounts.py",
+      "command": "pytest tests/api/test_accounts.py",
+      "description": "All pytest tests in `tests/api/test_accounts.py`",
+      "tags": [
+        "pytest",
+        "file",
+        "test_accounts"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_accounts.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_catalogue.py",
+      "command": "pytest tests/api/test_catalogue.py",
+      "description": "All pytest tests in `tests/api/test_catalogue.py`",
+      "tags": [
+        "pytest",
+        "file",
+        "test_catalogue"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_catalogue.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_orders.py",
+      "command": "pytest tests/api/test_orders.py",
+      "description": "All pytest tests in `tests/api/test_orders.py`",
+      "tags": [
+        "pytest",
+        "file",
+        "test_orders"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_orders.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_payments.py",
+      "command": "pytest tests/api/test_payments.py",
+      "description": "All pytest tests in `tests/api/test_payments.py`",
+      "tags": [
+        "pytest",
+        "file",
+        "test_payments"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_payments.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_accounts.py::test_sign_in",
+      "command": "pytest tests/api/test_accounts.py::test_sign_in",
+      "description": "pytest test `test_sign_in` in `tests/api/test_accounts.py`",
+      "tags": [
+        "pytest",
+        "test_accounts"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_accounts.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_accounts.py::test_wrong_password",
+      "command": "pytest tests/api/test_accounts.py::test_wrong_password",
+      "description": "pytest test `test_wrong_password` in `tests/api/test_accounts.py`",
+      "tags": [
+        "pytest",
+        "test_accounts"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_accounts.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_accounts.py::test_register_new_user",
+      "command": "pytest tests/api/test_accounts.py::test_register_new_user",
+      "description": "pytest test `test_register_new_user` in `tests/api/test_accounts.py`",
+      "tags": [
+        "pytest",
+        "test_accounts"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_accounts.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_accounts.py::test_register_rejects_bad_details[no-at-sign-longenough]",
+      "command": "pytest 'tests/api/test_accounts.py::test_register_rejects_bad_details[no-at-sign-longenough]'",
+      "description": "pytest test `test_register_rejects_bad_details[no-at-sign-longenough]` in `tests/api/test_accounts.py`",
+      "tags": [
+        "pytest",
+        "test_accounts"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_accounts.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_accounts.py::test_register_rejects_bad_details[bob@example.com-short]",
+      "command": "pytest 'tests/api/test_accounts.py::test_register_rejects_bad_details[bob@example.com-short]'",
+      "description": "pytest test `test_register_rejects_bad_details[bob@example.com-short]` in `tests/api/test_accounts.py`",
+      "tags": [
+        "pytest",
+        "test_accounts"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_accounts.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_catalogue.py::test_product_has_price",
+      "command": "pytest tests/api/test_catalogue.py::test_product_has_price",
+      "description": "pytest test `test_product_has_price` in `tests/api/test_catalogue.py`",
+      "tags": [
+        "pytest",
+        "test_catalogue"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_catalogue.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_catalogue.py::test_unknown_product_is_an_error",
+      "command": "pytest tests/api/test_catalogue.py::test_unknown_product_is_an_error",
+      "description": "pytest test `test_unknown_product_is_an_error` in `tests/api/test_catalogue.py`",
+      "tags": [
+        "pytest",
+        "test_catalogue"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_catalogue.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_catalogue.py::test_stock[tea-True]",
+      "command": "pytest 'tests/api/test_catalogue.py::test_stock[tea-True]'",
+      "description": "pytest test `test_stock[tea-True]` in `tests/api/test_catalogue.py`",
+      "tags": [
+        "pytest",
+        "test_catalogue"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_catalogue.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_catalogue.py::test_stock[mug-True]",
+      "command": "pytest 'tests/api/test_catalogue.py::test_stock[mug-True]'",
+      "description": "pytest test `test_stock[mug-True]` in `tests/api/test_catalogue.py`",
+      "tags": [
+        "pytest",
+        "test_catalogue"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_catalogue.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_catalogue.py::test_stock[cake-False]",
+      "command": "pytest 'tests/api/test_catalogue.py::test_stock[cake-False]'",
+      "description": "pytest test `test_stock[cake-False]` in `tests/api/test_catalogue.py`",
+      "tags": [
+        "pytest",
+        "test_catalogue"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_catalogue.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_orders.py::test_place_order",
+      "command": "pytest tests/api/test_orders.py::test_place_order",
+      "description": "pytest test `test_place_order` in `tests/api/test_orders.py`",
+      "tags": [
+        "pytest",
+        "test_orders"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_orders.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_orders.py::test_voucher_discount",
+      "command": "pytest tests/api/test_orders.py::test_voucher_discount",
+      "description": "pytest test `test_voucher_discount` in `tests/api/test_orders.py`",
+      "tags": [
+        "pytest",
+        "test_orders"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_orders.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_orders.py::test_out_of_stock_cannot_be_added",
+      "command": "pytest tests/api/test_orders.py::test_out_of_stock_cannot_be_added",
+      "description": "pytest test `test_out_of_stock_cannot_be_added` in `tests/api/test_orders.py`",
+      "tags": [
+        "pytest",
+        "test_orders"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_orders.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_orders.py::test_remove_line",
+      "command": "pytest tests/api/test_orders.py::test_remove_line",
+      "description": "pytest test `test_remove_line` in `tests/api/test_orders.py`",
+      "tags": [
+        "pytest",
+        "test_orders"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_orders.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_orders.py::test_large_order",
+      "command": "pytest tests/api/test_orders.py::test_large_order",
+      "description": "pytest test `test_large_order` in `tests/api/test_orders.py`",
+      "tags": [
+        "pytest",
+        "test_orders"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_orders.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_payments.py::test_supported_methods[card]",
+      "command": "pytest 'tests/api/test_payments.py::test_supported_methods[card]'",
+      "description": "pytest test `test_supported_methods[card]` in `tests/api/test_payments.py`",
+      "tags": [
+        "pytest",
+        "test_payments"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_payments.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_payments.py::test_supported_methods[voucher]",
+      "command": "pytest 'tests/api/test_payments.py::test_supported_methods[voucher]'",
+      "description": "pytest test `test_supported_methods[voucher]` in `tests/api/test_payments.py`",
+      "tags": [
+        "pytest",
+        "test_payments"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_payments.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_payments.py::test_supported_methods[paypal]",
+      "command": "pytest 'tests/api/test_payments.py::test_supported_methods[paypal]'",
+      "description": "pytest test `test_supported_methods[paypal]` in `tests/api/test_payments.py`",
+      "tags": [
+        "pytest",
+        "test_payments"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_payments.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_payments.py::test_receipt_number",
+      "command": "pytest tests/api/test_payments.py::test_receipt_number",
+      "description": "pytest test `test_receipt_number` in `tests/api/test_payments.py`",
+      "tags": [
+        "pytest",
+        "test_payments"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_payments.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_payments.py::test_zero_total_is_refused",
+      "command": "pytest tests/api/test_payments.py::test_zero_total_is_refused",
+      "description": "pytest test `test_zero_total_is_refused` in `tests/api/test_payments.py`",
+      "tags": [
+        "pytest",
+        "test_payments"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_payments.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "Feature: Accounts",
+      "command": "behave features/accounts.feature",
+      "description": "All scenarios in `features/accounts.feature`",
+      "tags": [
+        "behave",
+        "feature",
+        "accounts"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "features/accounts.feature"
+      },
+      "source": "behave"
+    },
+    {
+      "name": "Accounts \u203a Sign in",
+      "command": "behave features/accounts.feature:5",
+      "description": "behave scenario in `features/accounts.feature`",
+      "tags": [
+        "behave",
+        "accounts",
+        "smoke"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "features/accounts.feature"
+      },
+      "source": "behave"
+    },
+    {
+      "name": "Accounts \u203a Wrong password",
+      "command": "behave features/accounts.feature:9",
+      "description": "behave scenario in `features/accounts.feature`",
+      "tags": [
+        "behave",
+        "accounts"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "features/accounts.feature"
+      },
+      "source": "behave"
+    },
+    {
+      "name": "Feature: Checkout",
+      "command": "behave features/checkout.feature",
+      "description": "All scenarios in `features/checkout.feature`",
+      "tags": [
+        "behave",
+        "feature",
+        "checkout"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "features/checkout.feature"
+      },
+      "source": "behave"
+    },
+    {
+      "name": "Checkout \u203a Pay by card",
+      "command": "behave features/checkout.feature:6",
+      "description": "behave scenario in `features/checkout.feature`",
+      "tags": [
+        "behave",
+        "checkout",
+        "smoke"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "features/checkout.feature"
+      },
+      "source": "behave"
+    },
+    {
+      "name": "Checkout \u203a Pay with a voucher code",
+      "command": "behave features/checkout.feature:11",
+      "description": "behave scenario in `features/checkout.feature`",
+      "tags": [
+        "behave",
+        "checkout"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "features/checkout.feature"
+      },
+      "source": "behave"
+    },
+    {
+      "name": "Checkout \u203a Payment methods",
+      "command": "behave features/checkout.feature:17",
+      "description": "behave scenario outline in `features/checkout.feature`",
+      "tags": [
+        "behave",
+        "checkout"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "features/checkout.feature"
+      },
+      "source": "behave"
+    },
+    {
+      "name": "basket.spec.ts",
+      "command": "npx playwright test basket.spec.ts",
+      "description": "All Playwright tests in `basket.spec.ts`",
+      "tags": [
+        "playwright",
+        "file"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "basket.spec.ts"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "signin.spec.ts",
+      "command": "npx playwright test signin.spec.ts",
+      "description": "All Playwright tests in `signin.spec.ts`",
+      "tags": [
+        "playwright",
+        "file"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "signin.spec.ts"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "basket.spec.ts \u203a Basket \u203a adding an item updates the count",
+      "command": "npx playwright test basket.spec.ts:4",
+      "description": "Playwright test in `basket.spec.ts`",
+      "tags": [
+        "playwright",
+        "smoke"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "basket.spec.ts",
+        "projects": "chromium"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "basket.spec.ts \u203a Basket \u203a sold out items cannot be added",
+      "command": "npx playwright test basket.spec.ts:10",
+      "description": "Playwright test in `basket.spec.ts`",
+      "tags": [
+        "playwright"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "basket.spec.ts",
+        "projects": "chromium"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "basket.spec.ts \u203a Basket \u203a adding an item updates the count",
+      "command": "npx playwright test basket.spec.ts:4",
+      "description": "Playwright test in `basket.spec.ts`",
+      "tags": [
+        "playwright",
+        "smoke"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "basket.spec.ts",
+        "projects": "firefox"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "basket.spec.ts \u203a Basket \u203a sold out items cannot be added",
+      "command": "npx playwright test basket.spec.ts:10",
+      "description": "Playwright test in `basket.spec.ts`",
+      "tags": [
+        "playwright"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "basket.spec.ts",
+        "projects": "firefox"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "signin.spec.ts \u203a Sign in \u203a valid user signs in",
+      "command": "npx playwright test signin.spec.ts:4",
+      "description": "Playwright test in `signin.spec.ts`",
+      "tags": [
+        "playwright",
+        "smoke"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "signin.spec.ts",
+        "projects": "chromium"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "signin.spec.ts \u203a Sign in \u203a wrong password shows an error",
+      "command": "npx playwright test signin.spec.ts:12",
+      "description": "Playwright test in `signin.spec.ts`",
+      "tags": [
+        "playwright"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "signin.spec.ts",
+        "projects": "chromium"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "signin.spec.ts \u203a Sign in \u203a valid user signs in",
+      "command": "npx playwright test signin.spec.ts:4",
+      "description": "Playwright test in `signin.spec.ts`",
+      "tags": [
+        "playwright",
+        "smoke"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "signin.spec.ts",
+        "projects": "firefox"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "signin.spec.ts \u203a Sign in \u203a wrong password shows an error",
+      "command": "npx playwright test signin.spec.ts:12",
+      "description": "Playwright test in `signin.spec.ts`",
+      "tags": [
+        "playwright"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "signin.spec.ts",
+        "projects": "firefox"
+      },
+      "source": "playwright"
+    },
+    {
+      "name": "npm: test:ui",
+      "command": "npm run test:ui",
+      "description": "`playwright test`",
+      "tags": [
+        "npm",
+        "test"
+      ],
+      "cwd": ".",
+      "fields": {},
+      "source": "npm"
+    },
+    {
+      "name": "npm: test:ui:smoke",
+      "command": "npm run test:ui:smoke",
+      "description": "`playwright test --grep @smoke`",
+      "tags": [
+        "npm",
+        "test"
+      ],
+      "cwd": ".",
+      "fields": {},
+      "source": "npm"
+    },
+    {
+      "name": "npm: test:ui:headed",
+      "command": "npm run test:ui:headed",
+      "description": "`playwright test --headed`",
+      "tags": [
+        "npm",
+        "test"
+      ],
+      "cwd": ".",
+      "fields": {},
+      "source": "npm"
+    },
+    {
+      "name": "just: smoke",
+      "command": "just smoke {area}",
+      "description": "Smoke tests for one area, e.g. just smoke api",
+      "tags": [
+        "just"
+      ],
+      "cwd": ".",
+      "fields": {},
+      "source": "just"
+    },
+    {
+      "name": "just: nightly",
+      "command": "just nightly",
+      "description": "Nightly: everything, slow tests included",
+      "tags": [
+        "just"
+      ],
+      "cwd": ".",
+      "fields": {},
+      "source": "just"
+    },
+    {
+      "name": "make: test",
+      "command": "make test",
+      "description": "API tests",
+      "tags": [
+        "make",
+        "test"
+      ],
+      "cwd": ".",
+      "fields": {},
+      "source": "make"
+    },
+    {
+      "name": "make: bdd",
+      "command": "make bdd",
+      "description": "BDD scenarios",
+      "tags": [
+        "make"
+      ],
+      "cwd": ".",
+      "fields": {},
+      "source": "make"
+    },
+    {
+      "name": "make: ui",
+      "command": "make ui",
+      "description": "UI tests in Chromium",
+      "tags": [
+        "make"
+      ],
+      "cwd": ".",
+      "fields": {},
+      "source": "make"
+    }
+  ]
+}
