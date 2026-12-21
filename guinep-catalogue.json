@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit": "65bf111c0266be26603a8af7123464149348de27",
+  "commit": "df21be35868a69e8b45e4ca8a6e07397b3efa458",
   "entries": [
     {
       "name": "Smoke: API",
@@ -567,7 +567,7 @@
       "cwd": ".",
       "fields": {
         "file": "basket.spec.ts",
-        "projects": "chromium"
+        "projects": "chromium, firefox"
       },
       "source": "playwright"
     },
@@ -581,36 +581,7 @@
       "cwd": ".",
       "fields": {
         "file": "basket.spec.ts",
-        "projects": "chromium"
-      },
-      "source": "playwright"
-    },
-    {
-      "name": "basket.spec.ts \u203a Basket \u203a adding an item updates the count",
-      "command": "npx playwright test basket.spec.ts:4",
-      "description": "Playwright test in `basket.spec.ts`",
-      "tags": [
-        "playwright",
-        "smoke"
-      ],
-      "cwd": ".",
-      "fields": {
-        "file": "basket.spec.ts",
-        "projects": "firefox"
-      },
-      "source": "playwright"
-    },
-    {
-      "name": "basket.spec.ts \u203a Basket \u203a sold out items cannot be added",
-      "command": "npx playwright test basket.spec.ts:10",
-      "description": "Playwright test in `basket.spec.ts`",
-      "tags": [
-        "playwright"
-      ],
-      "cwd": ".",
-      "fields": {
-        "file": "basket.spec.ts",
-        "projects": "firefox"
+        "projects": "chromium, firefox"
       },
       "source": "playwright"
     },
@@ -625,7 +596,7 @@
       "cwd": ".",
       "fields": {
         "file": "signin.spec.ts",
-        "projects": "chromium"
+        "projects": "chromium, firefox"
       },
       "source": "playwright"
     },
@@ -639,36 +610,7 @@
       "cwd": ".",
       "fields": {
         "file": "signin.spec.ts",
-        "projects": "chromium"
-      },
-      "source": "playwright"
-    },
-    {
-      "name": "signin.spec.ts \u203a Sign in \u203a valid user signs in",
-      "command": "npx playwright test signin.spec.ts:4",
-      "description": "Playwright test in `signin.spec.ts`",
-      "tags": [
-        "playwright",
-        "smoke"
-      ],
-      "cwd": ".",
-      "fields": {
-        "file": "signin.spec.ts",
-        "projects": "firefox"
-      },
-      "source": "playwright"
-    },
-    {
-      "name": "signin.spec.ts \u203a Sign in \u203a wrong password shows an error",
-      "command": "npx playwright test signin.spec.ts:12",
-      "description": "Playwright test in `signin.spec.ts`",
-      "tags": [
-        "playwright"
-      ],
-      "cwd": ".",
-      "fields": {
-        "file": "signin.spec.ts",
-        "projects": "firefox"
+        "projects": "chromium, firefox"
       },
       "source": "playwright"
     },
