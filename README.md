@@ -11,7 +11,11 @@ A small, realistic test suite for trying [guinep](https://github.com/ccharlesw/g
 
 ## Try it without cloning
 
+Use a virtual environment, so the project's setup installs its tools next to guinep:
+
 ```shell
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install guinep guinep-github
 guinep --source github:ccharlesw/guinep-demo@main
 ```
@@ -22,7 +26,7 @@ Pick a pull request with **Menu ▸ Switch branch…** to test a change.
 
 ```shell
 git clone https://github.com/ccharlesw/guinep-demo && cd guinep-demo
-pip install -r requirements.txt && npm ci && npx playwright install chromium
+python -m pip install -r requirements.txt && npm ci && npx playwright install chromium
 guinep
 ```
 
