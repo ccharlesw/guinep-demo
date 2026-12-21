@@ -23,3 +23,8 @@ Feature: Checkout
       | method  |
       | card    |
       | paypal  |
+
+  Scenario: Pay with a gift card
+    Given a basket with 1 "tea"
+    When I pay by "gift card"
+    Then I see a receipt
