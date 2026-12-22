@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit": "65bf111c0266be26603a8af7123464149348de27",
+  "commit": "895924a2234b52ff5445e1dcf764273535ebfbd0",
   "entries": [
     {
       "name": "Smoke: API",
@@ -385,6 +385,34 @@
       "source": "pytest"
     },
     {
+      "name": "tests/api/test_payments.py::test_gift_card_covers_small_order",
+      "command": "pytest tests/api/test_payments.py::test_gift_card_covers_small_order",
+      "description": "pytest test `test_gift_card_covers_small_order` in `tests/api/test_payments.py`",
+      "tags": [
+        "pytest",
+        "test_payments"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_payments.py"
+      },
+      "source": "pytest"
+    },
+    {
+      "name": "tests/api/test_payments.py::test_gift_card_then_card",
+      "command": "pytest tests/api/test_payments.py::test_gift_card_then_card",
+      "description": "pytest test `test_gift_card_then_card` in `tests/api/test_payments.py`",
+      "tags": [
+        "pytest",
+        "test_payments"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "tests/api/test_payments.py"
+      },
+      "source": "pytest"
+    },
+    {
       "name": "Feature: Accounts",
       "command": "behave features/accounts.feature",
       "description": "All scenarios in `features/accounts.feature`",
@@ -476,6 +504,20 @@
       "name": "Checkout \u203a Payment methods",
       "command": "behave features/checkout.feature:17",
       "description": "behave scenario outline in `features/checkout.feature`",
+      "tags": [
+        "behave",
+        "checkout"
+      ],
+      "cwd": ".",
+      "fields": {
+        "file": "features/checkout.feature"
+      },
+      "source": "behave"
+    },
+    {
+      "name": "Checkout \u203a Pay with a gift card",
+      "command": "behave features/checkout.feature:27",
+      "description": "behave scenario in `features/checkout.feature`",
       "tags": [
         "behave",
         "checkout"

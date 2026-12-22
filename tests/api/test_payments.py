@@ -15,3 +15,17 @@ def test_receipt_number():
 def test_zero_total_is_refused():
     with pytest.raises(ValueError):
         pay(0, "card")
+
+
+def test_gift_card_covers_small_order():
+    from shop import payments
+
+    payments.GIFT_CARDS["GC-1"] = 20.00
+    assert payments.pay_with_gift_card(5.00, "GC-1") == {"status": "paid", "gift_card": 5.00, "card": 0}
+
+
+def test_gift_card_then_card():
+    from shop import payments
+
+    payments.GIFT_CARDS["GC-2"] = 20.00
+    assert payments.pay_with_gift_card(30.00, "GC-2")["card"] == 10.00
