@@ -26,7 +26,7 @@ Pick a pull request with **Menu ▸ Switch branch…** to test a change.
 
 ```shell
 git clone https://github.com/ccharlesw/guinep-demo && cd guinep-demo
-python -m pip install -r requirements.txt && npm ci && npx playwright install chromium
+python -m pip install -r requirements.txt && npm ci && npx playwright install chromium firefox
 guinep
 ```
 
