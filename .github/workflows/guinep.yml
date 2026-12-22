@@ -33,7 +33,7 @@ jobs:
       - run: npm ci
       - name: Install a browser, only for UI tests
         if: contains(inputs.command, 'playwright')
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox
       - name: ${{ inputs.name }}
         working-directory: ${{ inputs.cwd }}
         env:
