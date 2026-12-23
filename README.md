@@ -9,14 +9,27 @@ A small, realistic test suite for trying [guinep](https://github.com/ccharlesw/g
 | Playwright (UI) | `e2e/` | 4, in Chromium and Firefox |
 | npm, just, make | `package.json`, `justfile`, `Makefile` | 8 |
 
-## Try it without cloning
+## Install guinep
+
+guinep isn't on PyPI yet, so install it from GitHub. You need [Python](https://www.python.org/downloads/) 3.10 or later, [Git](https://git-scm.com/downloads) and, for now, access to the private [guinep](https://github.com/ccharlesw/guinep) repository.
 
 Use a virtual environment, so the project's setup installs its tools next to guinep:
 
 ```shell
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install guinep guinep-github
+source .venv/bin/activate
+pip install "git+https://github.com/ccharlesw/guinep@main"
+pip install "git+https://github.com/ccharlesw/guinep@main#subdirectory=plugins/guinep-github"
+```
+
+| On Windows (PowerShell) | Instead of |
+| --- | --- |
+| `.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| `Set-ExecutionPolicy -Scope Process RemoteSigned` first, if scripts are disabled | |
+
+## Try it without cloning
+
+```shell
 guinep --source github:ccharlesw/guinep-demo@main
 ```
 
@@ -25,8 +38,11 @@ Pick a pull request with **Menu ▸ Switch branch…** to test a change.
 ## Try it in a clone
 
 ```shell
-git clone https://github.com/ccharlesw/guinep-demo && cd guinep-demo
-python -m pip install -r requirements.txt && npm ci && npx playwright install chromium firefox
+git clone https://github.com/ccharlesw/guinep-demo
+cd guinep-demo
+python -m pip install -r requirements.txt
+npm ci
+npx playwright install chromium firefox
 guinep
 ```
 
